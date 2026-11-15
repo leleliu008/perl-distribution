@@ -178,7 +178,7 @@ run ./build.sh install --prefix="$PREFIX"
 
 ######################################################
 
-run mv *.* "$PREFIX/"
+run mv *.md *.sh *.pl *.txt *.c *.h "$PREFIX/"
 
 run cd "$PREFIX/"
 
