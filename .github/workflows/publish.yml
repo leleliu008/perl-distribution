@@ -288,13 +288,11 @@ jobs:
       - run: sudo mount -t tmpfs none ubuntu-rootfs/tmp
 
       - run: sudo apt-get -y update
-      - run: sudo apt-get -y install qemu-user-static binfmt-support
+      - run: sudo apt-get -y install qemu-user-binfmt
 
-      - run: update-binfmts --enable
+      - run: sudo install -g `id -g` -o `id -u` /usr/bin/qemu-${{ matrix.target-arch }} ubuntu-rootfs/
 
-      - run: sudo install -g `id -g` -o `id -u` /usr/bin/qemu-${{ matrix.target-arch }}-static ubuntu-rootfs/
-
-      - run: sudo chroot ubuntu-rootfs /qemu-${{ matrix.target-arch }}-static /bin/sh bundle.sh ${{ needs.check.outputs.release-version }} linux-any-${{ matrix.target-arch }}
+      - run: sudo chroot ubuntu-rootfs /qemu-${{ matrix.target-arch }} /bin/sh bundle.sh ${{ needs.check.outputs.release-version }} linux-any-${{ matrix.target-arch }}
 
       - run: mv ubuntu-rootfs/perl-${{ needs.check.outputs.release-version }}-linux-any-${{ matrix.target-arch }}.tar.xz .
 

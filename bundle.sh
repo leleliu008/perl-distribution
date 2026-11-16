@@ -23,6 +23,7 @@ __setup_midnightbsd() {
     run $sudo ln -sf /usr/local/bin/gln        bin/ln
     run $sudo ln -sf /usr/local/bin/gsed       bin/sed
     run $sudo ln -sf /usr/local/bin/gmake      bin/make
+    run $sudo ln -sf /usr/local/bin/gfind      bin/find
     run $sudo ln -sf /usr/local/bin/gstat      bin/stat
     run $sudo ln -sf /usr/local/bin/gdate      bin/date
     run $sudo ln -sf /usr/local/bin/ghead      bin/head
@@ -40,6 +41,7 @@ __setup_dragonflybsd() {
     run $sudo ln -sf /usr/local/bin/gln        bin/ln
     run $sudo ln -sf /usr/local/bin/gsed       bin/sed
     run $sudo ln -sf /usr/local/bin/gmake      bin/make
+    run $sudo ln -sf /usr/local/bin/gfind      bin/find
     run $sudo ln -sf /usr/local/bin/gstat      bin/stat
     run $sudo ln -sf /usr/local/bin/gdate      bin/date
     run $sudo ln -sf /usr/local/bin/ghead      bin/head
@@ -57,6 +59,7 @@ __setup_freebsd() {
     run $sudo ln -sf /usr/local/bin/gln        bin/ln
     run $sudo ln -sf /usr/local/bin/gsed       bin/sed
     run $sudo ln -sf /usr/local/bin/gmake      bin/make
+    run $sudo ln -sf /usr/local/bin/gfind      bin/find
     run $sudo ln -sf /usr/local/bin/gstat      bin/stat
     run $sudo ln -sf /usr/local/bin/gdate      bin/date
     run $sudo ln -sf /usr/local/bin/ghead      bin/head
@@ -80,6 +83,7 @@ __setup_openbsd() {
     run $sudo ln -sf /usr/local/bin/gln        bin/ln
     run $sudo ln -sf /usr/local/bin/gsed       bin/sed
     run $sudo ln -sf /usr/local/bin/gmake      bin/make
+    run $sudo ln -sf /usr/local/bin/gfind      bin/find
     run $sudo ln -sf /usr/local/bin/gstat      bin/stat
     run $sudo ln -sf /usr/local/bin/gdate      bin/date
     run $sudo ln -sf /usr/local/bin/ghead      bin/head
@@ -100,6 +104,7 @@ __setup_netbsd() {
             run $sudo ln -sf /usr/pkg/bin/gln        bin/ln
             run $sudo ln -sf /usr/pkg/bin/gsed       bin/sed
             run $sudo ln -sf /usr/pkg/bin/gmake      bin/make
+            run $sudo ln -sf /usr/pkg/bin/gfind      bin/find
             run $sudo ln -sf /usr/pkg/bin/gstat      bin/stat
             run $sudo ln -sf /usr/pkg/bin/gdate      bin/date
             run $sudo ln -sf /usr/pkg/bin/ghead      bin/head
