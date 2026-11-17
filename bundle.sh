@@ -97,7 +97,23 @@ __setup_openbsd() {
 
 __setup_netbsd() {
     case "$(uname -r)" in
-        10.1)
+        10.0)
+            for x in 'grep-3.12' 'gsed-4.9' 'gmake-4.4.1' 'coreutils-9.4' 'findutils-4.9.0'
+            do
+                f="$x-netbsd-10.0-amd64.release.tar.xz"
+                run curl -LO "https://github.com/leleliu008/uppm-package-repository-netbsd-10.0-amd64/releases/download/2025.07.25/$f"
+                run bsdtar xf "$f" --strip-components=1
+            done
+            ;;
+        9.*)
+            for x in 'grep-3.12' 'gsed-4.9' 'gmake-4.4.1' 'coreutils-9.4' 'findutils-4.9.0'
+            do
+                f="$x-netbsd-9.2-amd64.release.tar.xz"
+                run curl -LO "https://github.com/leleliu008/uppm-package-repository-netbsd-9.2-amd64/releases/download/2025.07.23/$f"
+                run bsdtar xf "$f" --strip-components=1
+            done
+            ;;
+        *)
             run $sudo pkgin -y update
             run $sudo pkgin -y install coreutils findutils gsed gmake bsdtar
 
@@ -115,21 +131,6 @@ __setup_netbsd() {
             run $sudo ln -sf /usr/pkg/bin/grealpath  bin/realpath
             run $sudo ln -sf /usr/pkg/bin/gsha256sum bin/sha256sum
             ;;
-        10.0)
-            for x in 'grep-3.12' 'gsed-4.9' 'gmake-4.4.1' 'coreutils-9.4' 'findutils-4.9.0'
-            do
-                f="$x-netbsd-10.0-amd64.release.tar.xz"
-                run curl -LO "https://github.com/leleliu008/uppm-package-repository-netbsd-10.0-amd64/releases/download/2025.07.25/$f"
-                run bsdtar xf "$f" --strip-components=1
-            done
-            ;;
-        9.*)
-            for x in 'grep-3.12' 'gsed-4.9' 'gmake-4.4.1' 'coreutils-9.4' 'findutils-4.9.0'
-            do
-                f="$x-netbsd-9.2-amd64.release.tar.xz"
-                run curl -LO "https://github.com/leleliu008/uppm-package-repository-netbsd-9.2-amd64/releases/download/2025.07.23/$f"
-                run bsdtar xf "$f" --strip-components=1
-            done
     esac
 }
 
