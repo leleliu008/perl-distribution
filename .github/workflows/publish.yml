@@ -12,7 +12,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - id:  check-if-build
         run: |
@@ -59,7 +59,7 @@ jobs:
         target-version: ['6.4']
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - run: curl -LO https://github.com/leleliu008/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2023.12.04/curl-8.3.0-dragonflybsd-6.4-x86_64.tar.xz
       - run: tar xvf curl-8.3.0-dragonflybsd-6.4-x86_64.tar.xz --strip-components=1
@@ -93,7 +93,7 @@ jobs:
         version: ['4.0']
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - uses: cross-platform-actions/action@master
         with:
@@ -120,7 +120,7 @@ jobs:
         target-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2', '13.1', '13.0']
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - uses: cross-platform-actions/action@master
         with:
@@ -147,7 +147,7 @@ jobs:
         target-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - uses: cross-platform-actions/action@master
         with:
@@ -171,10 +171,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['11.0', '10.2', '10.1', '10.0', '9.4', '9.3', '9.2']
+        target-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.4', '9.3', '9.2']
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - run: curl -LO https://curl.se/ca/cacert.pem
 
@@ -219,7 +219,7 @@ jobs:
       MACOSX_DEPLOYMENT_TARGET: ${{ matrix.target-version }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.target-version }}-${{ matrix.target-arch }}
 
@@ -236,7 +236,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - run: curl -LO https://raw.githubusercontent.com/alpinelinux/alpine-chroot-install/master/alpine-chroot-install
       - run: chmod +x alpine-chroot-install
@@ -269,7 +269,7 @@ jobs:
         target-arch: [x86_64, aarch64, ppc64le, riscv64, s390x, armhf]
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - id: arch
         run: |
@@ -320,7 +320,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
 
       - uses: actions/download-artifact@v8
         with:

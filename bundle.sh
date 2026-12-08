@@ -11,8 +11,8 @@ echo() {
 }
 
 run() {
-    echo "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$@${COLOR_OFF}"
-    eval "$@"
+    printf '%b\n' "${COLOR_PURPLE}==>${COLOR_OFF} ${COLOR_GREEN}$*${COLOR_OFF}"
+    "$@"
 }
 
 __setup_midnightbsd() {
@@ -228,8 +228,8 @@ fi
 ######################################################
 
 if [ "$TARGET_PLATFORM_TYPE" = linux ] ; then
-    run "$CC" -o elftool-print-needed      elftool-print-needed.c
-    run "$CC" -o elftool-print-interpreter elftool-print-interpreter.c
+    run $CC -o elftool-print-needed      elftool-print-needed.c
+    run $CC -o elftool-print-interpreter elftool-print-interpreter.c
 
     PERL="bin/perl$1"
 
@@ -251,8 +251,8 @@ run rm perl
 
 run mv "perl$1" perl.exe
 
-run "$CC" perl.c -o perl
-run "$CC" perl.c -o perl-shim -DSCRIPT_MODE
+run $CC perl.c -o perl
+run $CC perl.c -o perl-shim -DSCRIPT_MODE
 
 for f in *
 do
