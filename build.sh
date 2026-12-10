@@ -233,22 +233,24 @@ package_info_perl() {
     PACKAGE_SRC_URI='https://distfiles.macports.org/perl5.44/perl-5.44.0.tar.xz'
     PACKAGE_SRC_SHA='505cf43912e9480495c344c70260452e32aa2a73c546a026b3f100053b23ce91'
 
+    unset EXTRA_CONFIGURE_ARGS
+
     if [ "$NATIVE_PLATFORM_TYPE" = darwin ] ; then
-        EXTRA_CONFIGURE_ARGS="-Dccflags=\"\$CFLAGS\" -Dldflags=\"\$LDFLAGS\" -Dcppflags=\"\$CPPFLAGS\""
+        X=D
     else
-        EXTRA_CONFIGURE_ARGS="-Accflags=\"\$CFLAGS\" -Aldflags=\"\$LDFLAGS\" -Acppflags=\"\$CPPFLAGS\""
+        X=A
 
         if [ "$NATIVE_PLATFORM_TYPE" = linux ] ; then
             # https://github.com/Perl/perl5/issues/22913
-            EXTRA_CONFIGURE_ARGS="$EXTRA_CONFIGURE_ARGS -Ud_procselfexe"
+            EXTRA_CONFIGURE_ARGS='-Ud_procselfexe'
         fi
     fi
 
-    PACKAGE_INSTALL='configure -des -Dmake=gmake -Duselargefiles -Duseshrplib=false -Dusethreads -Dusenm=false -Dusedl=true -Duserelocatableinc=true -Dman1dir=none -Dman3dir=none "-Dprefix=$PACKAGE_INSTALL_DIR" "-Dcc=$CC" "-Dar=$AR" $EXTRA_CONFIGURE_ARGS'
+    PACKAGE_INSTALL='Configure -des -Dmake=gmake -Duselargefiles -Duseshrplib=false -Dusethreads -Dusenm=false -Dusedl=true -Duserelocatableinc=true -Dman1dir=none -Dman3dir=none "-Dprefix=$PACKAGE_INSTALL_DIR" "-Dcc=$CC" "-Dar=$AR" $EXTRA_CONFIGURE_ARGS'
 }
 
-configure() {
-    run ./Configure "$@"
+Configure() {
+    run ./Configure "$@" "-${X}ccflags=$CFLAGS" "-${X}ldflags=$LDFLAGS" "-${X}cppflags=$CPPFLAGS"
     run "$GMAKE" "--jobs=$BUILD_NJOBS"
     run "$GMAKE" install
 }
