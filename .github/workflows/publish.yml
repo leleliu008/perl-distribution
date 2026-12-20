@@ -48,7 +48,9 @@ jobs:
 
 
   dragonflybsd:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
@@ -82,7 +84,9 @@ jobs:
 
 
   midnightbsd:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
@@ -109,7 +113,9 @@ jobs:
 
 
   freebsd:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
@@ -117,7 +123,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2', '13.1', '13.0']
+        target-version: ['15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
 
     steps:
       - uses: actions/checkout@v6
@@ -136,7 +142,9 @@ jobs:
 
 
   openbsd:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
@@ -163,7 +171,9 @@ jobs:
 
 
   netbsd:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
@@ -203,8 +213,10 @@ jobs:
           path: perl-${{ needs.check.outputs.release-version }}-netbsd-${{ matrix.target-version }}-amd64.tar.xz
 
 
-  macos:
+  macos-arm64:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: macos-26
@@ -212,8 +224,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['10.15', '11.0', '12.0', '13.0', '14.0', '15.0', '26.0']
-        target-arch: [arm64, x86_64]
+        target-version: ['11.0', '12.0', '13.0', '14.0', '15.0', '26.0']
 
     env:
       MACOSX_DEPLOYMENT_TARGET: ${{ matrix.target-version }}
@@ -221,16 +232,45 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.target-version }}-${{ matrix.target-arch }}
+      - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.target-version }}-arm64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-${{ matrix.target-arch }}.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-${{ matrix.target-arch }}.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-arm64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-arm64.tar.xz
+
+
+  macos-x86_64:
+
+    needs: check
+
+    if: needs.check.outputs.if-new-release == 'yes'
+
+    runs-on: macos-26-intel
+
+    strategy:
+      fail-fast: false
+      matrix:
+        target-version: ['10.15', '11.0', '12.0', '13.0', '14.0', '15.0', '26.0']
+
+    env:
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.target-version }}
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.target-version }}-x86_64
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-x86_64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-x86_64.tar.xz
 
 
   linux-loongarch64:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
@@ -258,7 +298,9 @@ jobs:
 
 
   linux-other:
+
     needs: check
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
@@ -311,7 +353,9 @@ jobs:
 
 
   publish:
-    needs: [check, dragonflybsd, midnightbsd, freebsd, openbsd, netbsd, macos, linux-loongarch64, linux-other]
+
+    needs: [check, dragonflybsd, midnightbsd, freebsd, openbsd, netbsd, macos-arm64, macos-x86_64, linux-loongarch64, linux-other]
+
     if: needs.check.outputs.if-new-release == 'yes'
 
     runs-on: ubuntu-latest
