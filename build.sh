@@ -230,7 +230,6 @@ wfetch() {
 
 package_info_perl() {
     PACKAGE_SRC_URL='https://www.cpan.org/src/5.0/perl-5.44.0.tar.xz'
-    PACKAGE_SRC_URI='https://distfiles.macports.org/perl5.44/perl-5.44.0.tar.xz'
     PACKAGE_SRC_SHA='505cf43912e9480495c344c70260452e32aa2a73c546a026b3f100053b23ce91'
 
     unset EXTRA_CONFIGURE_ARGS
@@ -257,7 +256,6 @@ Configure() {
 
 package_info_unset() {
     unset PACKAGE_SRC_URL
-    unset PACKAGE_SRC_URI
     unset PACKAGE_SRC_SHA
     unset PACKAGE_DEP_PKG
     unset PACKAGE_DOPATCH
@@ -288,25 +286,6 @@ install_the_given_package() {
     else
         note "package '$1' is being installed."
     fi
-
-    ##############################
-
-    FNAME="${PACKAGE_SRC_URL##*/}"
-
-    case $FNAME in
-        *.tar.gz)
-            PACKAGE_SRC_FILETYPE='.tgz'
-            ;;
-        *.tar.xz)
-            PACKAGE_SRC_FILETYPE='.txz'
-            ;;
-        *.tar.lz)
-            PACKAGE_SRC_FILETYPE='.tlz'
-            ;;
-        *.tar.bz2)
-            PACKAGE_SRC_FILETYPE='.tbz2'
-            ;;
-    esac
 
     ##############################
 
@@ -365,7 +344,6 @@ install_the_given_package() {
 
     cat > "$1.yml" <<EOF
 src-url: $PACKAGE_SRC_URL
-src-uri: $PACKAGE_SRC_URI
 src-sha: $PACKAGE_SRC_SHA
 dep-pkg: $PACKAGE_DEP_PKG
 install: $PACKAGE_INSTALL
@@ -754,7 +732,7 @@ case $1 in
         package_info_unset
         package_info_perl
 
-        PACKAGE_SRC_FILENAME="${PACKAGE_SRC_URI##*/}"
+        PACKAGE_SRC_FILENAME="${PACKAGE_SRC_URL##*/}"
         PACKAGE_SRC_FILENAME_PREFIX="${PACKAGE_SRC_FILENAME%.tar.*}"
         PACKAGE_VERSION="${PACKAGE_SRC_FILENAME_PREFIX##*-}"
 
