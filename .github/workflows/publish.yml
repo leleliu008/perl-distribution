@@ -297,7 +297,7 @@ jobs:
           path: perl-${{ needs.check.outputs.release-version }}-linux-any-loongarch64.tar.xz
 
 
-  linux-other:
+  linux:
 
     needs: check
 
@@ -354,7 +354,7 @@ jobs:
 
   publish:
 
-    needs: [check, dragonflybsd, midnightbsd, freebsd, openbsd, netbsd, macos-arm64, macos-x86_64, linux-loongarch64, linux-other]
+    needs: [check, dragonflybsd, midnightbsd, freebsd, openbsd, netbsd, macos-arm64, macos-x86_64, linux-loongarch64, linux]
 
     if: needs.check.outputs.if-new-release == 'yes'
 
