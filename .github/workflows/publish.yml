@@ -63,19 +63,13 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2023.12.04/curl-8.3.0-dragonflybsd-6.4-x86_64.tar.xz
-      - run: tar xvf curl-8.3.0-dragonflybsd-6.4-x86_64.tar.xz --strip-components=1
-      - run: rm -rf include/ lib/ share/
-
       - uses: vmactions/dragonflybsd-vm@v1
         with:
           release: "${{ matrix.target-version }}.0"
           usesh: true
           sync: rsync
           copyback: true
-          run: |
-            export PATH="$PWD/bin:$PATH"
-            ./bundle.sh ${{ needs.check.outputs.release-version }} dragonflybsd-${{ matrix.target-version }}-x86_64
+          run: ./bundle.sh ${{ needs.check.outputs.release-version }} dragonflybsd-${{ matrix.target-version }}-x86_64
 
       - uses: actions/upload-artifact@v6
         with:
