@@ -63,7 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - run: curl -LO https://github.com/leleliu008/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2023.12.04/curl-8.3.0-dragonflybsd-6.4-x86_64.tar.xz
+      - run: curl --fail -LO https://github.com/leleliu008/uppm-package-repository-dragonflybsd-6.4-x86_64/releases/download/2023.12.04/curl-8.3.0-dragonflybsd-6.4-x86_64.tar.xz
       - run: tar xvf curl-8.3.0-dragonflybsd-6.4-x86_64.tar.xz --strip-components=1
       - run: rm -rf include/ lib/ share/
 
@@ -181,21 +181,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.4', '9.3', '9.2']
+        target-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
 
     steps:
       - uses: actions/checkout@v6
 
-      - run: curl -LO https://curl.se/ca/cacert.pem
+      - run: curl --fail -LO https://curl.se/ca/cacert.pem
 
       - run: |
           case ${{ matrix.target-version }} in
           10.0)
-              curl -LO https://github.com/leleliu008/uppm-package-repository-netbsd-10.0-amd64/releases/download/2025.07.25/bsdtar-3.8.1-netbsd-10.0-amd64.release.tar.xz
+              curl --fail -LO https://github.com/leleliu008/uppm-package-repository-netbsd-10.0-amd64/releases/download/2025.07.25/bsdtar-3.8.1-netbsd-10.0-amd64.release.tar.xz
               tar vxf bsdtar-3.8.1-netbsd-10.0-amd64.release.tar.xz --strip-components=1
               ;;
             9.*)
-              curl -LO https://github.com/leleliu008/uppm-package-repository-netbsd-9.2-amd64/releases/download/2025.07.23/bsdtar-3.8.1-netbsd-9.2-amd64.release.tar.xz
+              curl --fail -LO https://github.com/leleliu008/uppm-package-repository-netbsd-9.2-amd64/releases/download/2025.07.23/bsdtar-3.8.1-netbsd-9.2-amd64.release.tar.xz
               tar vxf bsdtar-3.8.1-netbsd-9.2-amd64.release.tar.xz --strip-components=1
               ;;
           esac
@@ -278,7 +278,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - run: curl -LO https://raw.githubusercontent.com/alpinelinux/alpine-chroot-install/master/alpine-chroot-install
+      - run: curl --fail -LO https://raw.githubusercontent.com/alpinelinux/alpine-chroot-install/master/alpine-chroot-install
       - run: chmod +x alpine-chroot-install
 
       - run: |
@@ -323,7 +323,7 @@ jobs:
           esac
           printf 'ARCH=%s\n' "$X" >> "$GITHUB_OUTPUT"
 
-      - run: curl -LO https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.4-base-${{ steps.arch.outputs.ARCH }}.tar.gz
+      - run: curl --fail -LO https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.4-base-${{ steps.arch.outputs.ARCH }}.tar.gz
 
       - run: install -d ubuntu-rootfs
       - run: tar xf ubuntu-base-*.tar.gz -C ubuntu-rootfs
