@@ -182,11 +182,18 @@ __setup_linux() {
 
 ######################################################
 
+export LANG='en_US.UTF-8'
+export GITHUB_ACTIONS='true'
+
+############################
+
 unset IFS
 
 unset sudo
 
 [ "$(id -u)" -eq 0 ] || sudo=sudo
+
+############################
 
 TARGET_PLATFORM_TYPE="${2%%-*}"
 
