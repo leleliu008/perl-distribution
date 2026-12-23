@@ -324,11 +324,45 @@ fi
 
 run cd ..
 
-run bin/perl --help
-run bin/perl --version
-run bin/perl -e 'print $^X'
-run bin/perl -V:prefix
-run bin/perl -V
+if [ "$TARGET_PLATFORM_TYPE" = macos ] ; then
+    :
+else
+    run readelf -d bin/perl.exe
+fi
+
+export PATH="$PWD/bin:$PATH"
+
+run cd ..
+
+######################################################
+
+run command -v perl
+
+run perl --help
+run perl --version
+run perl -e 'print $^X'
+run perl -V:prefix
+run perl -V
+
+######################################################
+
+install -d test-src
+cd test-src
+run curl --fail -LO https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+run bsdtar xf openssl-3.5.10.tar.gz --strip-components=1
+
+gsed -i 's|armv7-a|armv7-a+fp|g' util/perl/OpenSSL/config.pm
+
+if [ "$TARGET_PLATFORM_TYPE" = midnightbsd ] ; then
+    OPENSSL_TARGET='BSD-x86_64'
+else
+    OPENSSL_TARGET=
+fi
+
+run ./config "--prefix=$PWD/out" no-shared no-tests no-ssl3 no-ssl3-method no-zlib --libdir=lib --openssldir=/etc/ssl $OPENSSL_TARGET
+run perl configdata.pm --dump
+run gmake build_libs "--jobs=$BUILD_NJOBS"
+run gmake install_dev
 
 run cd ..
 
