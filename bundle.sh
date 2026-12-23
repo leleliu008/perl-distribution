@@ -361,7 +361,7 @@ fi
 
 run ./config "--prefix=$PWD/out" no-shared no-tests no-ssl3 no-ssl3-method no-zlib --libdir=lib --openssldir=/etc/ssl $OPENSSL_TARGET
 run perl configdata.pm --dump
-run gmake build_libs "--jobs=$BUILD_NJOBS"
+run gmake build_libs --jobs=2
 run gmake install_dev
 
 run cd ..
