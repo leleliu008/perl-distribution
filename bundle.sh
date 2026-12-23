@@ -153,7 +153,23 @@ __setup_netbsd() {
 }
 
 __setup_macos() {
-    run brew install coreutils findutils grep gnu-sed make
+    NATIVE_PLATFORM_ARCH="$(uname -m)"
+
+    if [ "$NATIVE_PLATFORM_ARCH" = arm64 ] ; then
+        for x in 'grep-3.12' 'gsed-4.10' 'gmake-4.4.1' 'coreutils-9.9' 'findutils-4.10.0'
+        do
+            f="$x-MacOSX-15.0-arm64.tar.xz"
+            run curl --fail -LO "https://github.com/leleliu008/uppm-package-repository-macos-15.0-arm64/releases/download/2026.08.10.1/$f"
+            run bsdtar xf "$f" --strip-components=1
+        done
+    else
+        for x in 'grep-3.11' 'gsed-4.9' 'gmake-4.4.1' 'coreutils-9.5' 'findutils-4.10.0'
+        do
+            f="$x-MacOSX-15.0-x86_64.release.tar.xz"
+            run curl --fail -LO "https://github.com/leleliu008/uppm-package-repository-macos-15.0-x86_64/releases/download/2025.03.12/$f"
+            run bsdtar xf "$f" --strip-components=1
+        done
+    fi
 }
 
 __setup_linux() {
