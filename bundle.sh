@@ -346,9 +346,17 @@ run perl -V
 
 ######################################################
 
+if command -v curl > /dev/null ; then
+    FETCH_TOOL='curl --fail -LO'
+elif command -v wget > /dev/null ; then
+    FETCH_TOOL=wget
+else
+    abort 1 'none of curl, wget, axel, aria2c command was found.'
+fi
+
 install -d test-src
 cd test-src
-run curl --fail -LO https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
+run $FETCH_TOOL https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz
 run bsdtar xf openssl-3.5.10.tar.gz --strip-components=1
 
 gsed -i 's|armv7-a|armv7-a+fp|g' util/perl/OpenSSL/config.pm
