@@ -94,12 +94,6 @@ __setup_freebsd() {
 }
 
 __setup_openbsd() {
-    if [ -z "$sudo" ] ; then
-        printf 'http://ftp.eu.openbsd.org/pub/OpenBSD\n' > /etc/installurl
-    else
-        sudo sh -c 'printf "http://ftp.eu.openbsd.org/pub/OpenBSD\n" > /etc/installurl'
-    fi
-
     run $sudo pkg_add coreutils findutils gsed gmake libarchive
 
     run $sudo ln -sf /usr/local/bin/gln        bin/ln
@@ -328,6 +322,16 @@ fi
 
 ######################################################
 
-run cd ../..
+run cd ..
+
+run bin/perl --help
+run bin/perl --version
+run bin/perl -e 'print $^X'
+run bin/perl -V:prefix
+run bin/perl -V
+
+run cd ..
+
+######################################################
 
 run bsdtar cvaPf "$PREFIX.tar.xz" "$PREFIX"
