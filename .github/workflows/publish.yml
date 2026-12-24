@@ -58,23 +58,23 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['6.4']
+        dragonflybsd-version: ['6.4']
 
     steps:
       - uses: actions/checkout@v6
 
       - uses: vmactions/dragonflybsd-vm@v1
         with:
-          release: "${{ matrix.target-version }}.0"
+          release: "${{ matrix.dragonflybsd-version }}.0"
           usesh: true
           sync: rsync
           copyback: true
-          run: ./bundle.sh ${{ needs.check.outputs.release-version }} dragonflybsd-${{ matrix.target-version }}-x86_64
+          run: ./bundle.sh ${{ needs.check.outputs.release-version }} dragonflybsd-${{ matrix.dragonflybsd-version }}-x86_64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-dragonflybsd-${{ matrix.target-version }}-x86_64.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-dragonflybsd-${{ matrix.target-version }}-x86_64.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-dragonflybsd-${{ matrix.dragonflybsd-version }}-x86_64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-dragonflybsd-${{ matrix.dragonflybsd-version }}-x86_64.tar.xz
 
 
   midnightbsd:
@@ -88,7 +88,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['4.0.4']
+        midnightbsd-version: ['4.0.4']
 
     steps:
       - uses: actions/checkout@v6
@@ -96,14 +96,14 @@ jobs:
       - uses: cross-platform-actions/action@master
         with:
           operating_system: midnightbsd
-          version: ${{ matrix.target-version }}
+          version: ${{ matrix.midnightbsd-version }}
           shell: bash
-          run: ./bundle.sh ${{ needs.check.outputs.release-version }} midnightbsd-${{ matrix.target-version }}-amd64
+          run: ./bundle.sh ${{ needs.check.outputs.release-version }} midnightbsd-${{ matrix.midnightbsd-version }}-amd64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-midnightbsd-${{ matrix.target-version }}-amd64.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-midnightbsd-${{ matrix.target-version }}-amd64.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-midnightbsd-${{ matrix.midnightbsd-version }}-amd64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-midnightbsd-${{ matrix.midnightbsd-version }}-amd64.tar.xz
 
 
   freebsd:
@@ -117,7 +117,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['15.2', '15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
+        freebsd-version: ['15.2', '15.1', '15.0', '14.5', '14.4', '14.3', '14.2', '14.1', '14.0', '13.5', '13.4', '13.3', '13.2']
 
     steps:
       - uses: actions/checkout@v6
@@ -125,14 +125,14 @@ jobs:
       - uses: cross-platform-actions/action@master
         with:
           operating_system: freebsd
-          version: ${{ matrix.target-version }}
+          version: ${{ matrix.freebsd-version }}
           shell: bash
-          run: ./bundle.sh ${{ needs.check.outputs.release-version }} freebsd-${{ matrix.target-version }}-amd64
+          run: ./bundle.sh ${{ needs.check.outputs.release-version }} freebsd-${{ matrix.freebsd-version }}-amd64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-freebsd-${{ matrix.target-version }}-amd64.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-freebsd-${{ matrix.target-version }}-amd64.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-freebsd-${{ matrix.freebsd-version }}-amd64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-freebsd-${{ matrix.freebsd-version }}-amd64.tar.xz
 
 
   openbsd:
@@ -146,7 +146,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
+        openbsd-version: ['8.0', '7.9', '7.8', '7.7', '7.6', '7.5', '7.4', '7.3', '7.2']
 
     steps:
       - uses: actions/checkout@v6
@@ -154,14 +154,14 @@ jobs:
       - uses: cross-platform-actions/action@master
         with:
           operating_system: openbsd
-          version: ${{ matrix.target-version }}
+          version: ${{ matrix.openbsd-version }}
           shell: bash
-          run: ./bundle.sh ${{ needs.check.outputs.release-version }} openbsd-${{ matrix.target-version }}-amd64
+          run: ./bundle.sh ${{ needs.check.outputs.release-version }} openbsd-${{ matrix.openbsd-version }}-amd64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-openbsd-${{ matrix.target-version }}-amd64.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-openbsd-${{ matrix.target-version }}-amd64.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-openbsd-${{ matrix.openbsd-version }}-amd64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-openbsd-${{ matrix.openbsd-version }}-amd64.tar.xz
 
 
   netbsd:
@@ -175,7 +175,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
+        netbsd-version: ['11.1', '11.0', '10.2', '10.1', '10.0', '9.5', '9.4', '9.3', '9.2']
 
     steps:
       - uses: actions/checkout@v6
@@ -185,14 +185,14 @@ jobs:
       - uses: cross-platform-actions/action@master
         with:
           operating_system: netbsd
-          version: ${{ matrix.target-version }}
+          version: ${{ matrix.netbsd-version }}
           shell: bash
-          run: ./bundle.sh ${{ needs.check.outputs.release-version }} netbsd-${{ matrix.target-version }}-amd64
+          run: ./bundle.sh ${{ needs.check.outputs.release-version }} netbsd-${{ matrix.netbsd-version }}-amd64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-netbsd-${{ matrix.target-version }}-amd64.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-netbsd-${{ matrix.target-version }}-amd64.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-netbsd-${{ matrix.netbsd-version }}-amd64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-netbsd-${{ matrix.netbsd-version }}-amd64.tar.xz
 
 
   macos-arm64:
@@ -206,20 +206,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['11.0', '12.0', '13.0', '14.0', '15.0', '26.0']
+        macos-version: ['11.0', '12.0', '13.0', '14.0', '15.0', '26.0']
 
     env:
-      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.target-version }}
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.macos-version }}
 
     steps:
       - uses: actions/checkout@v6
 
-      - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.target-version }}-arm64
+      - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.macos-version }}-arm64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-arm64.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-arm64.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.macos-version }}-arm64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.macos-version }}-arm64.tar.xz
 
 
   macos-x86_64:
@@ -233,20 +233,20 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target-version: ['10.15', '11.0', '12.0', '13.0', '14.0', '15.0', '26.0']
+        macos-version: ['10.15', '11.0', '12.0', '13.0', '14.0', '15.0', '26.0']
 
     env:
-      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.target-version }}
+      MACOSX_DEPLOYMENT_TARGET: ${{ matrix.macos-version }}
 
     steps:
       - uses: actions/checkout@v6
 
-      - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.target-version }}-x86_64
+      - run: ./bundle.sh ${{ needs.check.outputs.release-version }} macos-${{ matrix.macos-version }}-x86_64
 
       - uses: actions/upload-artifact@v6
         with:
-          name: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-x86_64.tar.xz
-          path: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.target-version }}-x86_64.tar.xz
+          name: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.macos-version }}-x86_64.tar.xz
+          path: perl-${{ needs.check.outputs.release-version }}-macos-${{ matrix.macos-version }}-x86_64.tar.xz
 
 
   linux-loongarch64:
