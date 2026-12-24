@@ -88,7 +88,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: ['4.0']
+        target-version: ['4.0.4']
 
     steps:
       - uses: actions/checkout@v6
@@ -96,7 +96,7 @@ jobs:
       - uses: cross-platform-actions/action@master
         with:
           operating_system: midnightbsd
-          version: "${{ matrix.version }}.4"
+          version: ${{ matrix.target-version }}
           shell: bash
           run: ./bundle.sh ${{ needs.check.outputs.release-version }} midnightbsd-${{ matrix.target-version }}-amd64
 
